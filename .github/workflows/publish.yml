@@ -1,0 +1,36 @@
+name: Publish
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Copy files
+        run: |
+          mkdir -p deploy
+          cp -fv index.html ./deploy/
+          cp -frv img ./deploy/
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+            path: deploy
+
+      - name: Deploy
+        if: github.event_name == 'push'
+        uses: actions/deploy-pages@v4
