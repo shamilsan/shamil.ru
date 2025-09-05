@@ -1,25 +1,27 @@
 #!/bin/bash
-
+#
 # Prerequisites:
-#     sudo apt install icoutils optipng
+#
+#     brew install inkscape icoutils optipng
+#
 
-cd "$(dirname "$(readlink -f "$0")")/../img"
+cd "$(dirname "$0")/../img"
 
 # SVG to PNG
 PNGLIST=''
-for SIZE in 16 32 64
+for SIZE in 16 32 48 64 128
 do
-    convert -resize ${SIZE}x${SIZE} sh.png favicon-${SIZE}.png
-    optipng -o7 favicon-${SIZE}.png
-    PNGLIST="$PNGLIST favicon-${SIZE}.png"
+  inkscape dot.svg --export-type=png -o favicon-${SIZE}.png --export-width=$SIZE
+  optipng -o7 favicon-${SIZE}.png
+  PNGLIST="$PNGLIST favicon-${SIZE}.png"
 done
 
 # PNG to ICO
 icotool -o favicon.ico -c $PNGLIST
 
 # Various sized PNG
-for SIZE in 48 57 72 114 120 144 152 256 400 512 640
+for SIZE in 57 72 114 120 144 152 256 400 512 640
 do
-    convert -resize ${SIZE}x${SIZE} sh.png favicon-${SIZE}.png
+    inkscape dot.svg --export-type=png -o favicon-${SIZE}.png --export-width=$SIZE
     optipng -o7 favicon-${SIZE}.png
 done

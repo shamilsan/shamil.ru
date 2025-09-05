@@ -1,4 +1,4 @@
-# :earth_americas: [shamil.ru](https://shamil.ru)
+# 🌎 [shamil.ru](https://shamil.ru)
 
 Shamil's personal website.
 
